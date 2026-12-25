@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS plans (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  owner TEXT NOT NULL,
+  budget INTEGER NOT NULL DEFAULT 0,
+  trip_names TEXT NOT NULL DEFAULT '[]',
+  notes TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS expenses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  plan_id INTEGER NOT NULL,
+  description TEXT NOT NULL,
+  amount INTEGER NOT NULL,
+  category TEXT NOT NULL DEFAULT 'อื่น ๆ',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
