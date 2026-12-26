@@ -16,3 +16,29 @@ CREATE TABLE IF NOT EXISTS expenses (
   category TEXT NOT NULL DEFAULT 'อื่น ๆ',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS trips (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  origin TEXT NOT NULL DEFAULT '',
+  dest TEXT NOT NULL DEFAULT '',
+  travelers INTEGER,
+  days INTEGER,
+  month INTEGER,
+  mode TEXT NOT NULL DEFAULT 'bus',
+  budget INTEGER,
+  selected TEXT NOT NULL DEFAULT '[]',
+  stay TEXT NOT NULL DEFAULT 'standard',
+  nearby_for TEXT,
+  auto_log TEXT NOT NULL DEFAULT '[]',
+  no_auto INTEGER NOT NULL DEFAULT 0,
+  generated INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS reviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  place_id TEXT NOT NULL,
+  author TEXT NOT NULL,
+  rating INTEGER NOT NULL,
+  comment TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

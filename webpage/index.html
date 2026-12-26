@@ -3,311 +3,186 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>เที่ยวไทยตามงบ | ก้าวข้ามสิ่งที่รู้ ไปค้นพบสิ่งที่ไม่เคยรู้</title>
+  <title>BUDGET TRIP – เที่ยวได้ทุกที่ ในงบที่คุณมี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&family=Trirong:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="bg-photo" id="bgPhoto" aria-hidden="true">
-    <img id="bgImg" src="" alt="">
-  </div>
-  <div class="bg-overlay" aria-hidden="true"></div>
-
-  <header class="hero">
-    <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
-    <p class="hero-kicker">เที่ยวไทยตามงบ</p>
-    <h1>ก้าวข้ามสิ่งที่รู้<br>ไปค้นพบสิ่งที่ไม่เคยรู้</h1>
-    <p class="hero-sub">เลือกจังหวัด บอกงบที่มี แล้วเราจะบอกว่าไปได้ที่ไหนบ้าง พร้อมแพ็คเกจแนะนำ</p>
-    <svg class="hero-art" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 120 L0 74 Q90 26 190 62 T420 52 T650 72 T880 46 T1080 62 L1200 54 L1200 120 Z" fill="#0b4f57" opacity="0.45"></path>
-      <path d="M0 120 L0 94 Q160 62 320 88 T620 82 T920 98 T1200 86 L1200 120 Z" fill="#08333c" opacity="0.85"></path>
-      <circle cx="960" cy="30" r="14" fill="#fef3c7" opacity="0.9"></circle>
-      <path d="M940 30 h40 M960 10 v40" stroke="#fef3c7" stroke-width="3" opacity="0.5"></path>
-    </svg>
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="BUDGET TRIP หน้าแรก">
+      <span class="logo-mark">฿</span>
+      <span class="logo-name">BUDGET TRIP</span>
+      <span class="logo-sub">เที่ยวได้ทุกที่ ในงบที่คุณมี</span>
+    </a>
+    <nav class="site-nav" aria-label="เมนูหลัก">
+      <a href="#planner">วางแผนทริป</a>
+      <a href="#how">วิธีใช้งาน</a>
+      <a class="nav-cta" href="#planner">เริ่มเลย</a>
+    </nav>
   </header>
 
+  <section class="hero" id="top">
+    <img class="hero-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Maya_Bay_Thailand.jpg?width=1920" alt="อ่าวมาหยา เกาะพีพีเล กระบี่" fetchpriority="high" decoding="async">
+    <div class="hero-inner">
+      <p class="hero-badge">วางแผนเที่ยวไทยด้วยตัวเอง</p>
+      <h1>BUDGET TRIP</h1>
+      <p class="hero-tagline"><span>เที่ยวได้ทุกที่</span> ในงบที่คุณมี</p>
+      <p class="hero-desc">เลือกต้นทาง–ปลายทาง บอกงบและจำนวนวัน ระบบจะจัดทริปให้ทั้งสถานที่เที่ยวฟรีและเสียเงิน พร้อมคำนวณค่าใช้จ่ายจริงและปรับแผนให้อยู่ในงบอัตโนมัติ</p>
+      <button class="cta-btn" id="startBtn" type="button">START YOUR TRIP</button>
+      <div class="hero-chips">
+        <span>รองรับ 77 จังหวัด</span>
+        <span>สถานที่ฟรี + เสียเงิน</span>
+        <span>คำนวณงบอัตโนมัติ</span>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,72 C220,120 460,24 720,58 C980,92 1210,30 1440,70 L1440,130 L0,130 Z" fill="rgba(0,150,199,0.28)"></path>
+      <path d="M0,92 C250,48 490,116 760,80 C1030,44 1240,98 1440,62 L1440,130 L0,130 Z" fill="#fffdf7"></path>
+    </svg>
+  </section>
+
   <main>
-    <section id="homeView">
-      <div class="plan-actions">
-        <button id="createPlanBtn" class="plan-action-btn" type="button">สร้างแผนท่องเที่ยวของฉัน</button>
-        <button id="myPlansBtn" class="plan-action-btn secondary" type="button">แผนของฉัน</button>
-      </div>
+    <section class="planner-card" id="planner">
+      <p class="planner-kicker">แพลนเนอร์ท่องเที่ยว</p>
+      <h2 class="section-title">บอกงบ บอกวัน แล้วออกเดินทาง</h2>
+      <form id="tripForm" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">จังหวัดต้นทาง (ที่คุณอยู่)</span>
+            <select id="originSelect"></select>
+            <span class="field-err" id="originErr"></span>
+          </label>
 
-      <div class="budget-box home-budget">
-        <label for="globalBudgetInput">มีงบเท่าไหร่? ใส่เลย แล้วเราบอกว่าไปได้ที่ไหนบ้างทั่วไทย (รวมค่าเดินทาง ค่าที่พัก ค่ากินให้)</label>
-        <div class="origin-row">
-          <span class="origin-label">ตอนนี้คุณอยู่ที่ไหน</span>
-          <input type="text" id="homeOriginInput" list="originList" value="กรุงเทพฯ" autocomplete="off" placeholder="เช่น กรุงเทพฯ / เชียงใหม่">
-        </div>
-        <div class="mode-row" id="homeModeRow">
-          <span class="origin-label">เดินทางด้วย</span>
-          <button type="button" data-mode="bus" class="active">รถโดยสาร</button>
-          <button type="button" data-mode="train">รถไฟ</button>
-          <button type="button" data-mode="car">รถส่วนตัว</button>
-          <button type="button" data-mode="plane">เครื่องบิน</button>
-        </div>
-        <div class="budget-row">
-          <input type="number" id="globalBudgetInput" placeholder="เช่น 3000" min="0" step="100">
-          <button id="globalSearchBtn" type="button">ไปได้ที่ไหนบ้าง</button>
-          <button id="globalResetBtn" type="button" class="reset-btn">ดูทริปทั้งหมด</button>
-        </div>
-        <div class="quick-budgets">
-          <button type="button" data-budget="1000">1,000.-</button>
-          <button type="button" data-budget="3000">3,000.-</button>
-          <button type="button" data-budget="5000">5,000.-</button>
-          <button type="button" data-budget="10000">10,000.-</button>
-        </div>
-        <p class="budget-preview" id="globalBudgetPreview">กดปุ่มงบหรือพิมพ์เอง แล้วกด "ไปได้ที่ไหนบ้าง" — เราจะรวมค่าเดินทางจากจุดที่คุณอยู่ ค่าที่พัก ค่ากินให้</p>
-      </div>
+          <label class="field">
+            <span class="field-label">จังหวัดปลายทาง (ที่อยากไป)</span>
+            <select id="destSelect"></select>
+            <span class="field-err" id="destErr"></span>
+            <span class="field-hint" id="destHint"></span>
+          </label>
 
-      <p class="result-info" id="homeResultInfo"></p>
-      <section class="trip-grid" id="homeTripList"></section>
+          <label class="field">
+            <span class="field-label">จำนวนผู้เดินทาง (คน)</span>
+            <input type="number" id="travelersInput" min="1" max="20" step="1" value="1" inputmode="numeric">
+            <span class="field-err" id="travelersErr"></span>
+          </label>
 
-      <h2 class="section-title">หรือเลือกดูเป็นรายจังหวัด — พร้อมแพ็คเกจ แผนทริป และไกด์แนะนำ</h2>
-      <section class="province-grid" id="provinceGrid"></section>
+          <label class="field">
+            <span class="field-label">จำนวนวันที่ต้องการเที่ยว (วัน)</span>
+            <input type="number" id="daysInput" min="1" max="14" step="1" value="2" inputmode="numeric">
+            <span class="field-err" id="daysErr"></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">เดือนที่ต้องการเดินทาง</span>
+            <select id="monthSelect"></select>
+            <span class="field-err" id="monthErr"></span>
+          </label>
+
+          <div class="field">
+            <span class="field-label">วิธีเดินทาง</span>
+            <div class="mode-row" id="modeRow" role="group" aria-label="วิธีเดินทาง">
+              <button type="button" data-mode="car">🚗 รถยนต์ส่วนตัว</button>
+              <button type="button" data-mode="bus" class="active">🚌 รถโดยสาร</button>
+              <button type="button" data-mode="train">🚆 รถไฟ</button>
+              <button type="button" data-mode="plane">✈️ เครื่องบิน</button>
+            </div>
+          </div>
+
+          <label class="field field-wide">
+            <span class="field-label">งบประมาณทั้งหมดที่มี (บาท)</span>
+            <input type="number" id="budgetInput" min="0" step="100" placeholder="เช่น 5000" inputmode="numeric">
+            <span class="field-err" id="budgetErr"></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-btn" id="planBtn" type="submit">สร้างแผนการเดินทาง</button>
+          <span class="form-note">ราคาค่าเดินทาง ค่าที่พัก และค่าเข้าเป็นราคาโดยประมาณ ควรตรวจสอบราคาจริงก่อนเดินทาง</span>
+        </div>
+      </form>
     </section>
 
-    <section id="plannerView" hidden>
-      <button class="back-btn" id="plannerBackBtn" type="button">← กลับหน้าแรก</button>
-      <h2 class="section-title" id="plannerHeading">สร้างแผนท่องเที่ยวของฉัน</h2>
-
-      <div class="budget-box planner-form">
-        <div class="planner-fields">
-          <label>ชื่อทริป<input type="text" id="planTitleInput" placeholder="เช่น หนีร้อนไปเหนือ 3 วัน" maxlength="80"></label>
-          <label>ชื่อของคุณ<input type="text" id="planOwnerInput" placeholder="เช่น ปอนด์" maxlength="50"></label>
-          <label>งบรวมที่ตั้งไว้ (บาท)<input type="number" id="planBudgetInput" placeholder="เช่น 5000" min="0" step="100"></label>
-        </div>
-        <label class="planner-notes-label">โน้ตเพิ่มเติมของทริป<textarea id="planNotesInput" rows="2" placeholder="เช่น ต้องกลับถึงบ้านก่อนค่ำวันอาทิตย์ / กลัวสูง / ไม่กินเผ็ด" maxlength="300"></textarea></label>
+    <section id="how" class="how-grid">
+      <div class="how-card">
+        <b>1</b>
+        <h3>เลือกต้นทาง–ปลายทาง</h3>
+        <p>ครบทุก 77 จังหวัด เลือกเที่ยวในจังหวัดตัวเองก็ได้</p>
       </div>
-
-      <h3 class="section-title">เลือกสถานที่ (กดเพื่อเพิ่มหรือลบออกจากแผน)</h3>
-      <div class="select-grid" id="selectGrid"></div>
-
-      <h3 class="section-title">ไทม์ไลน์แผนของคุณ</h3>
-      <div class="timeline" id="draftTimeline"></div>
-      <p class="comment-hint" id="plannerHint"></p>
-      <div class="planner-save-row">
-        <button id="savePlanBtn" class="plan-action-btn" type="button">บันทึกแผนลงฐานข้อมูล</button>
+      <div class="how-card">
+        <b>2</b>
+        <h3>ระบบจัดแผนให้</h3>
+        <p>แนะนำสถานที่ฟรีและมีค่าใช้จ่าย พร้อมสถานที่ใกล้เคียงให้แวะต่อ</p>
+      </div>
+      <div class="how-card">
+        <b>3</b>
+        <h3>คุมงบอัตโนมัติ</h3>
+        <p>คำนวณทุกค่าใช้จ่าย แล้วปรับแผนให้อยู่ในงบ พร้อมบอกเงินคงเหลือ</p>
       </div>
     </section>
 
-    <section id="myPlansView" hidden>
-      <button class="back-btn" id="myPlansBackBtn" type="button">← กลับหน้าแรก</button>
-      <h2 class="section-title">แผนของฉัน (บันทึกถาวรในฐานข้อมูล)</h2>
-      <div id="myPlansList" class="myplans-grid"></div>
-    </section>
+    <section id="result" hidden>
+      <div class="result-top" id="resultTop"></div>
 
-    <section id="guideView" hidden>
-      <div class="guide-toolbar no-print">
-        <button class="back-btn" id="guideBackBtn" type="button">← แผนของฉัน</button>
-        <div class="guide-actions">
-          <button id="guideEditBtn" class="reset-btn" type="button">แก้ไขแผน</button>
-          <button id="guidePrintBtn" class="plan-action-btn" type="button">พิมพ์คู่มือ / เซฟ PDF</button>
-        </div>
-      </div>
-      <div id="guideContent"></div>
-    </section>
+      <div class="panel month-panel" id="monthAdvice"></div>
 
-    <section id="provinceView" hidden>
-      <button class="back-btn" id="backBtn" type="button">← เลือกจังหวัดอื่น</button>
-      <div class="province-header" id="provinceHeader"></div>
-
-      <div class="budget-box">
-        <label for="budgetInput">มีงบเท่าไหร่ (บาท) — คิดรวมค่าเดินทาง ค่าที่พัก ค่ากินแล้ว</label>
-        <div class="origin-row">
-          <span class="origin-label">ตอนนี้คุณอยู่ที่ไหน</span>
-          <input type="text" id="originInput" list="originList" value="กรุงเทพฯ" autocomplete="off" placeholder="เช่น กรุงเทพฯ / เชียงใหม่">
-        </div>
-        <div class="mode-row" id="provinceModeRow">
-          <span class="origin-label">เดินทางด้วย</span>
-          <button type="button" data-mode="bus" class="active">รถโดยสาร</button>
-          <button type="button" data-mode="train">รถไฟ</button>
-          <button type="button" data-mode="car">รถส่วนตัว</button>
-          <button type="button" data-mode="plane">เครื่องบิน</button>
-        </div>
-        <div class="budget-row">
-          <input type="number" id="budgetInput" placeholder="เช่น 3000" min="0" step="100">
-          <button id="searchBtn" type="button">ไปได้ที่ไหนบ้าง</button>
-          <button id="resetBtn" type="button" class="reset-btn">ดูทั้งหมด</button>
-        </div>
-        <div class="quick-budgets">
-          <button type="button" data-budget="1000">1,000.-</button>
-          <button type="button" data-budget="3000">3,000.-</button>
-          <button type="button" data-budget="5000">5,000.-</button>
-          <button type="button" data-budget="10000">10,000.-</button>
-        </div>
-        <p class="budget-preview" id="budgetPreview"></p>
-        <label class="promo-toggle">
-          <input type="checkbox" id="promoOnly">
-          แสดงเฉพาะทริปที่มีโปรโมชั่น
-        </label>
+      <div class="result-columns">
+        <div class="panel budget-panel" id="budgetPanel"></div>
+        <div class="panel itin-panel" id="itineraryPanel"></div>
       </div>
 
-      <h2 class="section-title" id="packageTitle"></h2>
-      <div class="package-grid" id="packageGrid"></div>
+      <div class="panel nearby-panel" id="nearbyPanel" hidden></div>
 
-      <p class="result-info" id="resultInfo"></p>
-      <section class="trip-grid" id="tripList"></section>
-    </section>
+      <section class="places-section">
+        <h2 class="section-title" id="paidTitle">สถานที่เที่ยวที่มีค่าใช้จ่าย</h2>
+        <div class="place-grid" id="placesPaid"></div>
+        <h2 class="section-title" id="freeTitle">สถานที่เที่ยวฟรี</h2>
+        <div class="place-grid" id="placesFree"></div>
+      </section>
 
-    <section id="planView" hidden>
-      <button class="back-btn" id="planBackBtn" type="button">← กลับหน้าจังหวัด</button>
-      <div class="plan-header" id="planHeader"></div>
+      <section class="panel extra-panel" id="extraPanel" hidden></section>
 
-      <h2 class="section-title">แผนทริปวันต่อวัน</h2>
-      <div class="itinerary" id="itineraryBox"></div>
-
-      <h2 class="section-title" id="guideTitle">ไกด์แนะนำประจำพื้นที่</h2>
-      <p class="guide-note">ข้อมูลไกด์เป็นตัวอย่างเพื่อสาธิตระบบ — จะเชื่อมต่อโปรไฟล์จริงเมื่อมีฐานข้อมูล</p>
-      <div class="guide-grid" id="guideGrid"></div>
-
-      <h2 class="section-title">บันทึกค่าใช้จ่ายระหว่างเที่ยว</h2>
-      <div class="expense-box">
-        <div class="expense-summary" id="expenseSummary"></div>
-        <div class="expense-progress"><div class="expense-bar" id="expenseBar"></div></div>
-        <form class="expense-form" id="expenseForm">
-          <input type="text" id="expDesc" placeholder="รายการ เช่น ค่ารถตู้ไป-กลับ" maxlength="60" autocomplete="off">
-          <input type="number" id="expAmount" placeholder="จำนวนเงิน" min="1" step="1">
-          <select id="expCat"></select>
-          <button type="submit">บันทึก</button>
+      <section class="panel reviews-panel" id="reviewsPanel">
+        <h3 class="panel-title">รีวิวจากนักเดินทาง</h3>
+        <p class="reviews-note">รีวิวถูกบันทึกผ่าน API และแอปอื่นสามารถเรียกดูได้ที่ <code>/api/reviews</code></p>
+        <form id="reviewForm" class="review-form" novalidate>
+          <label class="field">
+            <span class="field-label">สถานที่</span>
+            <select id="reviewPlace"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">ชื่อผู้รีวิว</span>
+            <input id="reviewAuthor" type="text" maxlength="60" placeholder="เช่น น้องฟ้า">
+          </label>
+          <label class="field">
+            <span class="field-label">คะแนน</span>
+            <select id="reviewRating">
+              <option value="5">5 / 5</option>
+              <option value="4">4 / 5</option>
+              <option value="3">3 / 5</option>
+              <option value="2">2 / 5</option>
+              <option value="1">1 / 5</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span class="field-label">ความคิดเห็น</span>
+            <textarea id="reviewComment" rows="2" placeholder="เล่าประสบการณ์สั้น ๆ"></textarea>
+          </label>
+          <div class="review-actions">
+            <button class="primary-btn" type="submit">ส่งรีวิว</button>
+            <span class="field-err" id="reviewErr"></span>
+          </div>
         </form>
-        <p class="comment-hint" id="expenseHint"></p>
-        <div class="expense-list" id="expenseList"></div>
-      </div>
-    </section>
-
-    <section class="gallery" aria-label="แกลเลอรีภาพถ่ายจากทริปทั่วไทย">
-      <h2>บรรยากาศจากทริปจริง</h2>
-      <p class="gallery-sub">ภาพถ่ายจริงจากจุดหมายทั่วไทย — เอาเมาส์ชี้ค้างไว้เพื่อหยุดดูภาพ</p>
-      <div class="gallery-viewport">
-        <div class="gallery-track" id="galleryTrack1"></div>
-      </div>
-      <div class="gallery-viewport">
-        <div class="gallery-track reverse" id="galleryTrack2"></div>
-      </div>
+        <div class="review-list" id="reviewsList"></div>
+      </section>
     </section>
   </main>
 
-  <datalist id="originList">
-    <option value="กรุงเทพฯ"></option>
-    <option value="ชลบุรี"></option>
-    <option value="นครราชสีมา"></option>
-    <option value="ขอนแก่น"></option>
-    <option value="อุดรธานี"></option>
-    <option value="อุบลราชธานี"></option>
-    <option value="นครสวรรค์"></option>
-    <option value="พิษณุโลก"></option>
-    <option value="เชียงใหม่"></option>
-    <option value="เชียงราย"></option>
-    <option value="สุราษฎร์ธานี"></option>
-    <option value="ภูเก็ต"></option>
-    <option value="สงขลา"></option>
-    <option value="ปัตตานี"></option>
-    <option value="นครนายก"></option>
-    <option value="พังงา"></option>
-    <option value="สุโขทัย"></option>
-    <option value="เลย"></option>
-    <option value="ชัยภูมิ"></option>
-    <option value="สมุทรสงคราม"></option>
-    <option value="ตราด"></option>
-    <option value="กาญจนบุรี"></option>
-    <option value="สกลนคร"></option>
-    <option value="กระบี่"></option>
-  </datalist>
-
-  <div class="modal-backdrop" id="tripModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" type="button">ปิด ✕</button>
-      <div class="modal-cover" id="modalCover"></div>
-      <div class="modal-body">
-        <div class="tag-row">
-          <span class="trip-tag" id="modalTag"></span>
-        </div>
-        <h2 id="modalTitle"></h2>
-        <p class="modal-sub" id="modalSub"></p>
-        <div class="modal-meta" id="modalMeta"></div>
-        <button id="addPlanFromModalBtn" class="reset-btn add-plan-btn" type="button">เพิ่มที่นี่เข้าแผนของฉัน</button>
-
-        <h3>รายละเอียดทริป</h3>
-        <p class="modal-detail" id="modalDetail"></p>
-        <ul class="highlight-list" id="modalHighlights"></ul>
-
-        <h3>การเดินทางและติดต่อ</h3>
-        <div class="contact-box" id="modalContact"></div>
-
-        <h3>รีวิวจากแอปจริง</h3>
-        <p class="app-review-sub">กดเลือกแอปเพื่อเปิดดูรีวิวจริงของ <b id="modalPlaceName"></b> (เปิดแท็บใหม่)</p>
-        <div class="platform-row" id="platformRow"></div>
-
-        <h3>ให้คะแนนทริปนี้</h3>
-        <div class="vote-box" id="voteBox"></div>
-
-        <h3>คอมเม็น</h3>
-        <div class="comment-list" id="modalComments"></div>
-        <form class="comment-form" id="commentForm">
-          <input type="text" id="commentName" placeholder="ชื่อของคุณ" maxlength="50" autocomplete="off">
-          <textarea id="commentText" rows="3" placeholder="เขียนคอมเม็นของคุณ..." maxlength="300"></textarea>
-          <div class="comment-form-row">
-            <button type="submit">ส่งคอมเม็น</button>
-            <span class="comment-hint" id="commentHint"></span>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <aside class="motion-panel" id="motionPanel">
-    <div class="panel-head">
-      <span>ตั้งค่าภาพเคลื่อนไหว</span>
-      <button id="panelToggle" type="button">ซ่อน</button>
-    </div>
-    <div class="panel-body">
-      <div class="panel-group">
-        <span class="panel-label">ภาพพื้นหลัง</span>
-        <div class="panel-options" data-key="photo">
-          <button type="button" data-value="0" class="active">ทะเลหมอก</button>
-          <button type="button" data-value="1">โคมลอย</button>
-          <button type="button" data-value="2">ทะเลและเกาะ</button>
-        </div>
-      </div>
-      <div class="panel-group">
-        <span class="panel-label">การเคลื่อนไหว</span>
-        <div class="panel-options" data-key="motion">
-          <button type="button" data-value="none">นิ่ง</button>
-          <button type="button" data-value="pan">เลื่อนภาพ</button>
-          <button type="button" data-value="zoom">ซูม</button>
-          <button type="button" data-value="both" class="active">เลื่อน+ซูม</button>
-        </div>
-      </div>
-      <div class="panel-group">
-        <span class="panel-label">ทิศทาง (สำหรับเลื่อนภาพ)</span>
-        <div class="panel-options" data-key="dir">
-          <button type="button" data-value="left">ซ้าย</button>
-          <button type="button" data-value="right" class="active">ขวา</button>
-          <button type="button" data-value="up">ขึ้น</button>
-          <button type="button" data-value="down">ลง</button>
-        </div>
-      </div>
-      <div class="panel-group">
-        <span class="panel-label">ความเร็ว</span>
-        <div class="panel-options" data-key="speed">
-          <button type="button" data-value="slow">ช้า</button>
-          <button type="button" data-value="normal" class="active">ปกติ</button>
-          <button type="button" data-value="fast">เร็ว</button>
-        </div>
-      </div>
-      <div class="panel-group">
-        <span class="panel-label">เลื่อนตามหน้าจอ</span>
-        <div class="panel-options" data-key="parallax">
-          <button type="button" data-value="on" class="active">เปิด</button>
-          <button type="button" data-value="off">ปิด</button>
-        </div>
-      </div>
-    </div>
-  </aside>
-
-  <footer>
-    <p>ก้าวข้ามสิ่งที่รู้ ไปค้นพบสิ่งที่ไม่เคยรู้ — เที่ยวไทยตามงบ</p>
-    <p>ภาพถ่ายประกอบ: Wikimedia Commons (ใช้ตามสัญญาอนุญาตของผู้ถ่ายภาพแต่ละคน)</p>
+  <footer class="site-footer">
+    <p class="footer-brand">BUDGET TRIP – เที่ยวได้ทุกที่ ในงบที่คุณมี</p>
+    <p>ค่าเดินทาง ที่พัก อาหาร ค่าเข้า และเวลาเปิด-ปิด เป็นการประมาณการเพื่อวางแผน ควรตรวจสอบกับแหล่งทางการอีกครั้งก่อนเดินทาง</p>
+    <p>ภาพประกอบจาก Wikimedia Commons, TourOnThai, PaiDuayKan, MyTripImage และ TruePlookpanya — ใช้เพื่อการเรียนรู้และส่งเสริมการท่องเที่ยวไทย</p>
   </footer>
 
   <script src="script.js"></script>
